@@ -284,7 +284,7 @@ public class MobsLevelingEvents {
 
   private static boolean canHaveLevel(Entity entity) {
     if (!(entity instanceof LivingEntity)) return false;
-    if (entity.getType() == EntityType.PLAYER) return false;
+    if (entity instanceof Player) return false;
     Identifier entityId = EntityType.getKey(entity.getType());
     String entityNamespace = entityId.getNamespace();
     List<String> blacklist = AdvancedConfig.getMobBlacklist();

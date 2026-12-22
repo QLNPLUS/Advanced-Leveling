@@ -10,9 +10,10 @@ public final class ClientNameplateHelper {
   private ClientNameplateHelper() {}
 
   public static boolean shouldShowName(LivingEntity entity) {
-    if (!Minecraft.renderNames()) return false;
-    if (entity.isVehicle()) return false;
     Minecraft minecraft = Minecraft.getInstance();
+    // F1 hides the intentional HUD, and the name plate must follow it.
+    if (minecraft.gui.hud.isHidden()) return false;
+    if (entity.isVehicle()) return false;
     if (entity == minecraft.getCameraEntity()) return false;
     LocalPlayer clientPlayer = minecraft.player;
     if (clientPlayer == null) return false;

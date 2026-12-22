@@ -53,7 +53,7 @@ public final class LevelingApi {
    */
   public static OptionalInt displayLevel(@Nullable LivingEntity entity) {
     if (entity == null) return OptionalInt.empty();
-    if (entity instanceof Player || entity.getType() == EntityType.PLAYER) {
+    if (entity instanceof Player) {
       return OptionalInt.empty();
     }
     Tag stored = entity.getPersistentData().get(LEVEL_TAG);
