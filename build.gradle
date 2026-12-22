@@ -71,6 +71,11 @@ repositories {
 
 repositories { maven { url = 'https://jitpack.io' } }
 
+// Minecraft vendors its own LWJGL build, which only the Mojang library
+// repository publishes; without it the runtime dependencies of
+// minecraft-dependencies cannot resolve.
+repositories { maven { url = 'https://libraries.minecraft.net' } }
+
 neoForge {
     enable {
         version = neo_version
