@@ -34,9 +34,11 @@ public class WhitelistToolItem extends Item {
     String id =
         Objects.requireNonNull(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType())).toString();
     if (!AdvancedConfig.toggleMobWhitelist(id)) {
-      player.sendSystemMessage(Component.translatable(getDescriptionId() + ".removed", id));
+      player.displayClientMessage(
+          Component.translatable(getDescriptionId() + ".removed", id), false);
     } else {
-      player.sendSystemMessage(Component.translatable(getDescriptionId() + ".added", id));
+      player.displayClientMessage(
+          Component.translatable(getDescriptionId() + ".added", id), false);
     }
   }
 
