@@ -105,7 +105,7 @@ public final class AdvancedConfig {
     Map<Attribute, AttributeBonus> bonuses = new LinkedHashMap<>();
     configuredAttributes.forEach(
         (attributeId, value) -> {
-          Attribute attribute = BuiltInRegistries.ATTRIBUTE.get(ResourceLocation.parse(attributeId));
+          Attribute attribute = BuiltInRegistries.ATTRIBUTE.getValue(ResourceLocation.parse(attributeId));
           if (attribute == null) {
             AutoLevelingMod.LOGGER.error("Attribute '{}' could not be found", attributeId);
             return;
