@@ -50,7 +50,7 @@ public interface LevelingSettings {
 
   static Attribute readAttribute(JsonObject jsonObject) {
     ResourceLocation attributeId = ResourceLocation.parse(jsonObject.get("attribute").getAsString());
-    return BuiltInRegistries.ATTRIBUTE.get(attributeId);
+    return BuiltInRegistries.ATTRIBUTE.getValue(attributeId);
   }
 
   static AttributeBonus readAttributeModifier(JsonObject jsonObject) {
