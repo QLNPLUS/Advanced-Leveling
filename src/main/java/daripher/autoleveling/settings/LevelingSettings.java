@@ -62,9 +62,15 @@ public interface LevelingSettings {
       return AttributeBonus.expression(jsonObject.get("amount").getAsString());
     }
     double amount = jsonObject.get("amount").getAsDouble();
-    AttributeModifier.Operation operation =
-        AttributeModifier.Operation.BY_ID.apply(jsonObject.get("operation").getAsInt());
+    AttributeModifier.Operation operation = readOperation(jsonObject.get("operation").getAsInt());
     return AttributeBonus.numeric(amount, operation);
+  }
+
+  static AttributeModifier.Operation readOperation(int id) {
+    for (AttributeModifier.Operation operation : AttributeModifier.Operation.values()) {
+      if (operation.id() == id) return operation;
+    }
+    return AttributeModifier.Operation.ADD_VALUE;
   }
 
   static @Nullable BlockPos readSpawnPosOverride(JsonObject jsonObject) {

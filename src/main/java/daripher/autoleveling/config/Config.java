@@ -25,7 +25,7 @@ public class Config {
   }
 
   public static void register(ModContainer container) {
-    container.registerConfig(ModConfig.Type.COMMON, Config.COMMON_SPEC, "advancedleveling-common.toml");
+    container.registerConfig(ModConfig.Type.LOCAL, Config.COMMON_SPEC, "advancedleveling-common.toml");
     container.registerConfig(ModConfig.Type.CLIENT, Config.CLIENT_SPEC, "advancedleveling-client.toml");
   }
 

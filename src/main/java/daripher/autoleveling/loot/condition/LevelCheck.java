@@ -9,6 +9,7 @@ import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import org.jetbrains.annotations.NotNull;
@@ -33,10 +34,19 @@ public record LevelCheck(int min, int max) implements LootItemCondition {
 
   public boolean test(LootContext context) {
     if (!context.hasParameter(LootContextParams.THIS_ENTITY)) return false;
-    Entity entity = context.getParameter(LootContextParams.THIS_ENTITY);
+    Entity entity = context.getOptional(LootContextParams.THIS_ENTITY);
     if (!MobsLevelingEvents.hasLevel(entity)) return false;
     int level = MobsLevelingEvents.getLevel((LivingEntity) entity) + 1;
     return level >= min && level <= max;
   }
+
+  /**
+   * The result depends on the entity being looted, so it can never be folded into a constant.
+   */
+  public Boolean constantValue(LootItemCondition.ConstantConditionEvaluationContext context) {
+    return null;
+  }
+
+  public void validate(ValidationContext context) {}
 
 }

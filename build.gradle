@@ -71,6 +71,11 @@ repositories {
 
 repositories { maven { url = 'https://jitpack.io' } }
 
+// Minecraft 26.4 vendors its own LWJGL build (3.4.3-mojang), which only the
+// Mojang library repository publishes; without it the runtime dependencies of
+// minecraft-dependencies cannot resolve.
+repositories { maven { url = 'https://libraries.minecraft.net' } }
+
 neoForge {
     enable {
         version = neo_version
