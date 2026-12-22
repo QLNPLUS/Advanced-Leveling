@@ -18,6 +18,18 @@ sourceSets.main.java.setSrcDirs(['src/main/java'])
 // packet shim was never used by the leveling logic and is excluded until a
 // payload-based client sync is needed.
 sourceSets.main.java.exclude('daripher/autoleveling/network/**')
+sourceSets.main.java.exclude('daripher/autoleveling/integration/jade/**')
+// 1.21.2 replaced direct entity access in renderer callbacks with render states, so
+// the name tag overlay and the level based texture swap need the entity from the
+// render state, which the 1.21.1 implementation never had to do. They stay out of
+// this branch until that client rendering is ported, the same way the 26.1.2 branch
+// keeps only the server side gameplay.
+sourceSets.main.java.exclude('daripher/autoleveling/client/LevelPlateRenderer.java')
+sourceSets.main.java.exclude('daripher/autoleveling/mixin/client/**')
+// 1.21.5 moved the data generators behind an API that no longer exists in this
+// NeoForge line, so the generated resources stay checked in and the provider
+// classes are left out, exactly like the 26.1.2 branch.
+sourceSets.main.java.exclude('daripher/autoleveling/datagen/**')
 
 // ---------------------------------------------------------------------------------------------
 // YiRanExpressionLib: one pinned binary, one allowed source.
@@ -73,10 +85,6 @@ repositories { maven { url 'https://jitpack.io' } }
 
 neoForge {
     version = neo_version
-    parchment {
-        mappingsVersion = parchment_mappings_version
-        minecraftVersion = parchment_minecraft_version
-    }
     runs {
         client { client(); systemProperty 'neoforge.enabledGameTestNamespaces', mod_id }
         server { server(); programArgument '--nogui'; systemProperty 'neoforge.enabledGameTestNamespaces', mod_id }
@@ -117,7 +125,6 @@ dependencies {
         }
     }
     expressionLibResolution(expressionLibNotation)
-    compileOnly(files('libs/Jade-1.21.1-NeoForge-15.10.6.jar'))
 
     testImplementation platform('org.junit:junit-bom:5.10.2')
     testImplementation 'org.junit.jupiter:junit-jupiter'
