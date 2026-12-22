@@ -23,7 +23,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -112,7 +112,7 @@ public class MobsLevelingEvents {
     ResourceKey<LootTable> lootTableId =
         ResourceKey.create(
             net.minecraft.core.registries.Registries.LOOT_TABLE,
-            ResourceLocation.fromNamespaceAndPath(AutoLevelingMod.MOD_ID, "gameplay/leveled_mobs"));
+            Identifier.fromNamespaceAndPath(AutoLevelingMod.MOD_ID, "gameplay/leveled_mobs"));
     MinecraftServer server = entity.level().getServer();
     if (server == null) return;
     LootTable lootTable = server.reloadableRegistries().getLootTable(lootTableId);
@@ -127,10 +127,10 @@ public class MobsLevelingEvents {
   public static void reloadSettings(AddServerReloadListenersEvent event) {
     AdvancedConfig.load();
     event.addListener(
-        ResourceLocation.fromNamespaceAndPath(AutoLevelingMod.MOD_ID, "dimensions_leveling_settings"),
+        Identifier.fromNamespaceAndPath(AutoLevelingMod.MOD_ID, "dimensions_leveling_settings"),
         new DimensionsLevelingSettingsReloader());
     event.addListener(
-        ResourceLocation.fromNamespaceAndPath(AutoLevelingMod.MOD_ID, "entities_leveling_settings"),
+        Identifier.fromNamespaceAndPath(AutoLevelingMod.MOD_ID, "entities_leveling_settings"),
         new EntitiesLevelingSettingsReloader());
   }
 
@@ -260,18 +260,18 @@ public class MobsLevelingEvents {
 
   private static LootTable getEquipmentLootTableForSlot(
       MinecraftServer server, LivingEntity entity, EquipmentSlot slot) {
-    ResourceLocation entityId = EntityType.getKey(entity.getType());
-    ResourceLocation lootTableId = getEquipmentTableId(slot, entityId);
+    Identifier entityId = EntityType.getKey(entity.getType());
+    Identifier lootTableId = getEquipmentTableId(slot, entityId);
     ResourceKey<LootTable> key =
         ResourceKey.create(Registries.LOOT_TABLE, lootTableId);
     return server.reloadableRegistries().getLootTable(key);
   }
 
   @Nonnull
-  private static ResourceLocation getEquipmentTableId(
-      EquipmentSlot slot, ResourceLocation entityId) {
+  private static Identifier getEquipmentTableId(
+      EquipmentSlot slot, Identifier entityId) {
     String path = "equipment/" + entityId.getPath() + "_" + slot.getName();
-    return ResourceLocation.fromNamespaceAndPath(entityId.getNamespace(), path);
+    return Identifier.fromNamespaceAndPath(entityId.getNamespace(), path);
   }
 
   private static LootParams createLootParams(LivingEntity entity, DamageSource damageSource) {
@@ -306,7 +306,7 @@ public class MobsLevelingEvents {
   private static boolean canHaveLevel(Entity entity) {
     if (!(entity instanceof LivingEntity)) return false;
     if (entity.getType() == EntityType.PLAYER) return false;
-    ResourceLocation entityId = EntityType.getKey(entity.getType());
+    Identifier entityId = EntityType.getKey(entity.getType());
     String entityNamespace = entityId.getNamespace();
     List<String> blacklist = AdvancedConfig.getMobBlacklist();
     if (blacklist.contains(entityNamespace + ":*")) return false;

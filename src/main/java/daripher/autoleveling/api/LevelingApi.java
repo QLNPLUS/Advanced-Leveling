@@ -7,7 +7,7 @@ import java.util.OptionalInt;
 import javax.annotation.Nullable;
 import net.minecraft.nbt.IntTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -69,7 +69,7 @@ public final class LevelingApi {
    * @return {@code true} when the level must not be displayed for this type
    */
   public static boolean isHidden(EntityType<?> type) {
-    ResourceLocation entityId = EntityType.getKey(type);
+    Identifier entityId = EntityType.getKey(type);
     if (entityId == null) return false;
     List<String> hiddenLevels = AdvancedConfig.getHiddenLevels();
     if (hiddenLevels.contains(entityId.toString())) return true;

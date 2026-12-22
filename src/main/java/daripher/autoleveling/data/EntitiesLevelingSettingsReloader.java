@@ -10,7 +10,7 @@ import java.util.Map;
 import javax.annotation.Nullable;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.FileToIdConverter;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
@@ -20,10 +20,10 @@ import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 
 public class EntitiesLevelingSettingsReloader
-    extends SimplePreparableReloadListener<Map<ResourceLocation, JsonElement>> {
+    extends SimplePreparableReloadListener<Map<Identifier, JsonElement>> {
   private static final Logger LOGGER = LogUtils.getLogger();
   private static final String DIRECTORY = "leveling_settings/entities";
-  private static final Map<ResourceLocation, EntityLevelingSettings> SETTINGS = new HashMap<>();
+  private static final Map<Identifier, EntityLevelingSettings> SETTINGS = new HashMap<>();
 
   @Nullable
   public static EntityLevelingSettings get(EntityType<?> entityType) {
@@ -31,11 +31,11 @@ public class EntitiesLevelingSettingsReloader
   }
 
   @Override
-  protected Map<ResourceLocation, JsonElement> prepare(
+  protected Map<Identifier, JsonElement> prepare(
       @NotNull ResourceManager resourceManager, @NotNull ProfilerFiller profilerFiller) {
-    Map<ResourceLocation, JsonElement> jsonElements = new HashMap<>();
+    Map<Identifier, JsonElement> jsonElements = new HashMap<>();
     FileToIdConverter converter = FileToIdConverter.json(DIRECTORY);
-    for (Map.Entry<ResourceLocation, Resource> entry :
+    for (Map.Entry<Identifier, Resource> entry :
         resourceManager
             .listResources(DIRECTORY, id -> id.getPath().endsWith(".json"))
             .entrySet()) {
@@ -50,14 +50,14 @@ public class EntitiesLevelingSettingsReloader
 
   @Override
   protected void apply(
-      Map<ResourceLocation, JsonElement> jsonElements,
+      Map<Identifier, JsonElement> jsonElements,
       @NotNull ResourceManager resourceManager,
       @NotNull ProfilerFiller profilerFiller) {
     SETTINGS.clear();
     jsonElements.forEach(this::loadSettings);
   }
 
-  private void loadSettings(ResourceLocation fileId, JsonElement jsonElement) {
+  private void loadSettings(Identifier fileId, JsonElement jsonElement) {
     try {
       JsonObject jsonObject = jsonElement.getAsJsonObject();
       EntityLevelingSettings settings = EntityLevelingSettings.load(jsonObject);

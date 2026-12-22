@@ -3,7 +3,7 @@ package daripher.autoleveling.network;
 import daripher.autoleveling.AutoLevelingMod;
 import daripher.autoleveling.network.message.SyncLevelingData;
 import java.util.Optional;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.EventBusSubscriber.Bus;
@@ -18,7 +18,7 @@ public class NetworkDispatcher {
 
   @SubscribeEvent
   public static void onCommonSetupEvent(FMLCommonSetupEvent event) {
-    ResourceLocation networkChannelId = ResourceLocation.fromNamespaceAndPath(AutoLevelingMod.MOD_ID, "channel");
+    Identifier networkChannelId = Identifier.fromNamespaceAndPath(AutoLevelingMod.MOD_ID, "channel");
     network_channel =
         NetworkRegistry.newSimpleChannel(networkChannelId, () -> "1.0", s -> true, s -> true);
     network_channel.registerMessage(
