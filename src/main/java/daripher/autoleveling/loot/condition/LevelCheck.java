@@ -33,7 +33,7 @@ public record LevelCheck(int min, int max) implements LootItemCondition {
 
   public boolean test(LootContext context) {
     if (!context.hasParameter(LootContextParams.THIS_ENTITY)) return false;
-    Entity entity = context.getParameter(LootContextParams.THIS_ENTITY);
+    Entity entity = context.getOptional(LootContextParams.THIS_ENTITY);
     if (!MobsLevelingEvents.hasLevel(entity)) return false;
     int level = MobsLevelingEvents.getLevel((LivingEntity) entity) + 1;
     return level >= min && level <= max;
