@@ -26,6 +26,10 @@ sourceSets.main.java.exclude('daripher/autoleveling/integration/jade/**')
 // keeps only the server side gameplay.
 sourceSets.main.java.exclude('daripher/autoleveling/client/LevelPlateRenderer.java')
 sourceSets.main.java.exclude('daripher/autoleveling/mixin/client/**')
+// 1.21.5 moved the data generators behind an API that no longer exists in this
+// NeoForge line, so the generated resources stay checked in and the provider
+// classes are left out, exactly like the 26.1.2 branch.
+sourceSets.main.java.exclude('daripher/autoleveling/datagen/**')
 
 // ---------------------------------------------------------------------------------------------
 // YiRanExpressionLib: one pinned binary, one allowed source.

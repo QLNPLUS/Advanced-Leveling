@@ -46,7 +46,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
@@ -124,10 +124,14 @@ public class MobsLevelingEvents {
   }
 
   @SubscribeEvent
-  public static void reloadSettings(AddReloadListenerEvent event) {
+  public static void reloadSettings(AddServerReloadListenersEvent event) {
     AdvancedConfig.load();
-    event.addListener(new DimensionsLevelingSettingsReloader());
-    event.addListener(new EntitiesLevelingSettingsReloader());
+    event.addListener(
+        ResourceLocation.fromNamespaceAndPath(AutoLevelingMod.MOD_ID, "dimensions_leveling_settings"),
+        new DimensionsLevelingSettingsReloader());
+    event.addListener(
+        ResourceLocation.fromNamespaceAndPath(AutoLevelingMod.MOD_ID, "entities_leveling_settings"),
+        new EntitiesLevelingSettingsReloader());
   }
 
   @SubscribeEvent
@@ -322,7 +326,7 @@ public class MobsLevelingEvents {
   }
 
   public static int getLevel(LivingEntity entity) {
-    return entity.getPersistentData().getInt(LEVEL_TAG);
+    return entity.getPersistentData().getIntOr(LEVEL_TAG, 0);
   }
 
   public static void setLevel(LivingEntity entity, int level) {
