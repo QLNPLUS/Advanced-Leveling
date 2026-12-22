@@ -90,7 +90,7 @@ public class MobsLevelingEvents {
     ResourceKey<Level> dimension = entity.level().dimension();
     DimensionLevelingSettings settings = DimensionsLevelingSettingsReloader.get(dimension);
     if (settings.spawnPosOverride() == null) {
-      return entity.level().getSharedSpawnPos();
+      return entity.level().getLevelData().getRespawnData().pos();
     }
     return settings.spawnPosOverride();
   }
@@ -174,12 +174,12 @@ public class MobsLevelingEvents {
   }
 
   private static boolean shouldSetLevel(Entity entity) {
-    if (entity.level().isClientSide) return false;
+    if (entity.level().isClientSide()) return false;
     return canHaveLevel(entity);
   }
 
   private static int createLevelForEntity(LivingEntity entity, double distance) {
-    MinecraftServer server = entity.getServer();
+    MinecraftServer server = entity.level().getServer();
     if (server == null) return 0;
     LevelingSettings settings = getLevelingSettings(entity);
     int monsterLevel = settings.startingLevel() - 1;
