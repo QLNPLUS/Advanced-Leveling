@@ -86,7 +86,7 @@ public final class LevelingApi {
   static OptionalInt resolve(boolean player, @Nullable Tag stored, boolean hidden) {
     if (player || hidden) return OptionalInt.empty();
     if (!(stored instanceof IntTag intTag)) return OptionalInt.empty();
-    int storedLevel = intTag.getAsInt();
+    int storedLevel = intTag.intValue();
     if (storedLevel < 0 || storedLevel == Integer.MAX_VALUE) return OptionalInt.empty();
     return OptionalInt.of(storedLevel + 1);
   }

@@ -13,7 +13,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.entity.EntityType;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.EventBusSubscriber.Bus;
@@ -55,8 +55,9 @@ public enum LeveledMobsTextures implements ResourceManagerReloadListener {
   }
 
   @SubscribeEvent
-  public static void registerReloadListener(RegisterClientReloadListenersEvent event) {
-    event.registerReloadListener(INSTANCE);
+  public static void registerReloadListener(AddClientReloadListenersEvent event) {
+    event.addListener(
+        ResourceLocation.fromNamespaceAndPath("autoleveling", "leveled_mob_textures"), INSTANCE);
   }
 
   @Override
@@ -78,7 +79,7 @@ public enum LeveledMobsTextures implements ResourceManagerReloadListener {
     String entityTypeName = splitTextureName[0];
     ResourceLocation entityTypeId =
         ResourceLocation.fromNamespaceAndPath(textureLocation.getNamespace(), entityTypeName);
-    EntityType<?> entityType = BuiltInRegistries.ENTITY_TYPE.get(entityTypeId);
+    EntityType<?> entityType = BuiltInRegistries.ENTITY_TYPE.getValue(entityTypeId);
     if (entityType == null) {
       LOGGER.warn(
           "Can't read texture {}, unknown entity type {} specified", textureLocation, entityTypeId);
