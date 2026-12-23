@@ -3,9 +3,7 @@
   "minVersion": "0.8",
   "compatibilityLevel": "JAVA_21",
   "package": "daripher.autoleveling.mixin",
-  "mixins": [
-    "LivingEntityAccessor"
-  ],
+  "mixins": [],
   "client": [],
   "injectors": {
     "defaultRequire": 1
