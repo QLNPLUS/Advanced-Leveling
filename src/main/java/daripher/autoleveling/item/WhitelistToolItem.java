@@ -16,8 +16,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import org.jetbrains.annotations.NotNull;
 
 public class WhitelistToolItem extends Item {
-  public WhitelistToolItem() {
-    super(new Properties().stacksTo(1));
+  public WhitelistToolItem(Properties properties) {
+    super(properties);
   }
 
   @Override
