@@ -7,7 +7,6 @@ import daripher.autoleveling.config.Config;
 import daripher.autoleveling.data.DimensionsLevelingSettingsReloader;
 import daripher.autoleveling.data.EntitiesLevelingSettingsReloader;
 import daripher.autoleveling.init.AutoLevelingAttributes;
-import daripher.autoleveling.mixin.LivingEntityAccessor;
 import daripher.autoleveling.saveddata.GlobalLevelingData;
 import daripher.autoleveling.saveddata.WorldLevelingData;
 import daripher.autoleveling.settings.DimensionLevelingSettings;
@@ -17,8 +16,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import javax.annotation.Nonnull;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -44,8 +41,6 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.util.context.ContextKeySet;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
@@ -158,21 +153,6 @@ public class MobsLevelingEvents {
     return instance == null ? 0F : (float) instance.getValue();
   }
 
-  @OnlyIn(Dist.CLIENT)
-  public static boolean shouldShowName(LivingEntity entity) {
-    if (!Minecraft.renderNames()) return false;
-    if (entity.isVehicle()) return false;
-    Minecraft minecraft = Minecraft.getInstance();
-    if (entity == minecraft.getCameraEntity()) return false;
-    LocalPlayer clientPlayer = minecraft.player;
-    if (clientPlayer == null) return false;
-    if (!clientPlayer.hasLineOfSight(entity) || entity.isInvisibleTo(clientPlayer)) return false;
-    if (!hasLevel(entity)) return false;
-    if (!shouldShowLevel(entity)) return false;
-    if (Config.COMMON.alwaysShowLevel.get()) return true;
-    return Config.COMMON.showLevelWhenLookingAt.get() && minecraft.crosshairPickEntity == entity;
-  }
-
   private static boolean shouldSetLevel(Entity entity) {
     if (entity.level().isClientSide) return false;
     return canHaveLevel(entity);
@@ -275,7 +255,6 @@ public class MobsLevelingEvents {
   }
 
   private static LootParams createLootParams(LivingEntity entity, DamageSource damageSource) {
-    LivingEntityAccessor accessor = (LivingEntityAccessor) entity;
     ServerLevel level = (ServerLevel) entity.level();
     LootParams.Builder builder =
         new LootParams.Builder(level)
@@ -285,8 +264,8 @@ public class MobsLevelingEvents {
             .withOptionalParameter(LootContextParams.ATTACKING_ENTITY, damageSource.getEntity())
             .withOptionalParameter(
                 LootContextParams.DIRECT_ATTACKING_ENTITY, damageSource.getDirectEntity());
-    int lastHurtByPlayerTime = accessor.getLastHurtByPlayerTime();
-    Player lastHurtByPlayer = accessor.getLastHurtByPlayer();
+    int lastHurtByPlayerTime = entity.getLastHurtByPlayerMemoryTime();
+    Player lastHurtByPlayer = entity.getLastHurtByPlayer();
     if (lastHurtByPlayerTime > 0 && lastHurtByPlayer != null) {
       builder =
           builder
