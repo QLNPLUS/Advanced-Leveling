@@ -17,8 +17,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import org.jetbrains.annotations.NotNull;
 
 public class BlacklistToolItem extends Item {
-  public BlacklistToolItem() {
-    super(new Properties().stacksTo(1));
+  public BlacklistToolItem(Properties properties) {
+    super(properties);
   }
 
   @Override
