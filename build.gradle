@@ -479,6 +479,7 @@ tasks.named('check') { dependsOn verifyExpressionLibResolution, verifyExpression
 def verifyNestedLibraryRuntime = tasks.register('verifyNestedLibraryRuntime', JavaExec) {
     description = 'Loads the nested library out of the packaged jar and evaluates an expression with it.'
     group = 'verification'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = java.toolchain.languageVersion.get() }
     def jarTask = tasks.named('jar', Jar)
     dependsOn 'testClasses', jarTask
     classpath = sourceSets.test.runtimeClasspath
