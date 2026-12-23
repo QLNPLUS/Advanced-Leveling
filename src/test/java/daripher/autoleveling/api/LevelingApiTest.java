@@ -97,7 +97,7 @@ class LevelingApiTest {
     Tag before = data.get(TAG).copy();
     LevelingApi.resolve(false, data.get(TAG), false);
     assertEquals(before, data.get(TAG));
-    assertEquals(4, data.getInt(TAG));
+    assertEquals(4, data.getIntOr(TAG, 0));
     assertTrue(data.contains(TAG));
   }
 
